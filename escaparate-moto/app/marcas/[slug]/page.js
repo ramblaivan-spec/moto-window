@@ -1,5 +1,6 @@
 import { marcasInfo } from "../../data/marcasInfo";
 import Escaparate from "./Escaparate";
+import RegistrarVista from "../../components/RegistrarVista";
 import "../../components/marcas.css";
 
 export const dynamicParams = false;
@@ -39,6 +40,7 @@ export default function PaginaMarca({ params }) {
         </nav>
       </header>
       <main className="principal">
+        <RegistrarVista evento="visita_marca" />
         <p className="nota">
           <a href="/muro">Crank</a> / Marcas
         </p>

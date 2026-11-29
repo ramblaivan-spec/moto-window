@@ -110,6 +110,7 @@ export default function Perfil({ id, usuario, posts, onAbrir, abrirFormularioMot
   const [copiado, setCopiado] = useState(false);
 
   async function compartir() {
+    registrar("compartir_garaje", usuario ? usuario.id : null);
     const url = `${window.location.origin}/garaje?u=${encodeURIComponent(perfil.username)}`;
     try {
       if (navigator.share) {

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { NOMBRE } from "../config";
 import { fichaDeMarca } from "../lib/marcas";
+import { registrar } from "../lib/eventos";
 import "./marcas.css";
 
 // Página pública de solo lectura: /garaje?u=<usuario>
@@ -16,6 +17,7 @@ export default function PerfilPublico() {
   const [colecciones, setColecciones] = useState([]); // [{id, nombre, descripcion, posts:[...]}]
 
   useEffect(() => {
+    registrar("visita_garaje", null, true);
     const u = (new URLSearchParams(window.location.search).get("u") || "").trim().toLowerCase();
     if (!u || !supabase) {
       setEstado(u ? "error" : "no_existe");
