@@ -17,8 +17,8 @@ function traducir(mensaje) {
   return "No se pudo completar. Inténtalo de nuevo.";
 }
 
-export default function Auth({ onCerrar, onListo }) {
-  const [modo, setModo] = useState("entrar");
+export default function Auth({ onCerrar, onListo, modoInicial = "entrar" }) {
+  const [modo, setModo] = useState(modoInicial);
   const [email, setEmail] = useState("");
   const [clave, setClave] = useState("");
   const [usuario, setUsuario] = useState("");

@@ -2,7 +2,7 @@ import "./globals.css";
 import { NOMBRE, SITIO } from "./config";
 import "./components/marcas.css";
 
-const DESCRIPCION = "Escaparate visual de tendencias del mundo motero: motos, ropa, cascos y fichas de marca.";
+const DESCRIPCION = "Crea tu garaje, descubre marcas de moto con su historia e inspírate con otros motoristas.";
 
 export const metadata = {
   metadataBase: new URL(SITIO),

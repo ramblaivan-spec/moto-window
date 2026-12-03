@@ -38,13 +38,42 @@ export default function Landing() {
       <main className="principal landing">
         <h1 className="landing-titulo">Tu garaje, tus marcas, tu inspiración.</h1>
         <p className="landing-sub">
-          Descubre marcas con su historia, inspírate con motos de otros motoristas y enseña tu garaje.
+          Crea tu garaje en menos de un minuto, descubre marcas con su historia e inspírate con otros motoristas.
         </p>
-        <p>
-          <a className="enlace-tienda" href="/muro">
-            {conSesion ? "Ir a mi muro" : "Entrar al muro"}
-          </a>
+        <p className="landing-acciones">
+          {conSesion ? (
+            <a className="enlace-tienda" href="/muro">
+              Ir a mi muro
+            </a>
+          ) : (
+            <>
+              <a className="enlace-tienda" href="/muro?crear=1">
+                Crea tu garaje gratis
+              </a>
+              <a className="enlace-marca" href="/muro">
+                Ver el muro
+              </a>
+            </>
+          )}
         </p>
+
+        <section className="landing-pasos" aria-labelledby="pasos-titulo">
+          <h2 id="pasos-titulo">Build your garage</h2>
+          <ol>
+            <li>
+              <b>1. Crea tu cuenta</b>
+              <span>Usuario, correo y contraseña. Te mandamos un correo para confirmarla.</span>
+            </li>
+            <li>
+              <b>2. Añade tu moto</b>
+              <span>Marca, modelo y año. La foto es opcional.</span>
+            </li>
+            <li>
+              <b>3. Comparte tu garaje</b>
+              <span>Tienes un enlace propio para enseñárselo a quien quieras.</span>
+            </li>
+          </ol>
+        </section>
 
         <div className="landing-bloques">
           <section>

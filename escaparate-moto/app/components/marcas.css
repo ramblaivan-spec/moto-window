@@ -50,3 +50,11 @@
 .parecidas { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--linea); display: grid; gap: 12px; }
 
 .garajes-marca { margin: 8px 0 24px; }
+
+/* Landing: acciones y pasos */
+.landing-acciones { display: flex; gap: 24px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 0 0 8px; }
+.landing-pasos { margin-top: 48px; }
+.landing-pasos h2 { font-weight: 400; font-size: 0.95rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px; }
+.landing-pasos ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; text-align: left; }
+.landing-pasos li { border: 1px solid var(--linea); border-radius: 10px; padding: 16px; display: grid; gap: 6px; }
+.landing-pasos li span { opacity: 0.8; line-height: 1.5; }

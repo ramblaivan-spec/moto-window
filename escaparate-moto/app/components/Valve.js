@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { NOMBRE } from "../config";
+import { registrar } from "../lib/eventos";
 import { fichas } from "../data/fichas";
 import Muro from "./Muro";
 import Auth from "./Auth";
@@ -47,6 +48,7 @@ export default function Valve() {
   const [guardados, setGuardados] = useState(new Set());
   const [siguiendo, setSiguiendo] = useState(new Set());
   const [numMotos, setNumMotos] = useState(null);
+  const [modoAuth, setModoAuth] = useState("entrar");
 
   const ejemplos = useMemo(
     () =>
@@ -76,6 +78,12 @@ export default function Valve() {
     if (!supabase) return;
     supabase.auth.getSession().then(({ data }) => {
       setUsuario(data.session ? data.session.user : null);
+      // Llamadas "Crea tu garaje gratis" (/muro?crear=1): abren directamente el registro.
+      if (!data.session && new URLSearchParams(window.location.search).get("crear") === "1") {
+        registrar("clic_crear_garaje", null, true);
+        setModoAuth("crear");
+        setModal("auth");
+      }
     });
     const { data: sub } = supabase.auth.onAuthStateChange((_evento, sesion) => {
       setUsuario(sesion ? sesion.user : null);
@@ -274,7 +282,10 @@ export default function Valve() {
           <button
             type="button"
             className="destacado"
-            onClick={() => setModal(usuario ? "subir" : "auth")}
+            onClick={() => {
+              setModoAuth("entrar");
+              setModal(usuario ? "subir" : "auth");
+            }}
           >
             Subir
           </button>
@@ -294,7 +305,13 @@ export default function Valve() {
               </button>
             </>
           ) : (
-            <button type="button" onClick={() => setModal("auth")}>
+            <button
+              type="button"
+              onClick={() => {
+                setModoAuth("entrar");
+                setModal("auth");
+              }}
+            >
               Entrar
             </button>
           )}
@@ -347,6 +364,7 @@ export default function Valve() {
 
       {modal === "auth" && (
         <Auth
+          modoInicial={modoAuth}
           onCerrar={() => setModal(null)}
           onListo={() => {
             setModal(null);
